@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House &amp; Hammer — Curling Club</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="scorebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+      <div>
+        <h1>House &amp; Hammer</h1>
+        <p>Curling Club · 4 ends · 6 stones a side</p>
+      </div>
+    </div>
+    <table id="scoreboard" aria-label="Scoreboard">
+      <thead>
+        <tr><th>Team</th><th>1</th><th>2</th><th>3</th><th>4</th><th class="total">Total</th><th>Hammer</th></tr>
+      </thead>
+      <tbody>
+        <tr id="row-crimson"><th><span class="dot crimson"></span>Crimson</th><td>–</td><td>–</td><td>–</td><td>–</td><td class="total">0</td><td class="hammer-cell"></td></tr>
+        <tr id="row-gold"><th><span class="dot gold"></span>Gold</th><td>–</td><td>–</td><td>–</td><td>–</td><td class="total">0</td><td class="hammer-cell"></td></tr>
+      </tbody>
+    </table>
+    <div id="end-badge">
+      <span id="end-label">END 1 / 4</span>
+      <span id="hammer-label">Hammer: Gold</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="rink-wrap">
+      <canvas id="rink" width="1000" height="430"></canvas>
+      <div id="overlay" hidden>
+        <div id="overlay-card">
+          <h2 id="overlay-title">End complete</h2>
+          <p id="overlay-text"></p>
+          <button id="overlay-button" type="button">Next end</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="panel" id="turn-panel">
+        <h2 id="turn-title">Crimson to throw</h2>
+        <p id="commentary">Aim with the mouse, hold to set the weight, release to deliver.</p>
+        <div id="stone-pips" aria-label="Stones remaining"></div>
+      </div>
+      <div class="panel">
+        <h3>The house</h3>
+        <p id="house-report">House is empty. First stone in counts.</p>
+        <p id="last-shot" class="muted">No stones thrown yet this end.</p>
+      </div>
+      <div class="panel" id="help-panel" hidden>
+        <h3>How to play</h3>
+        <ul>
+          <li><b>Aim</b> — move the mouse; the skip's broom shows your line. ←/→ fine-aim.</li>
+          <li><b>Turn</b> — Q / E or the buttons: the stone curls that way, late.</li>
+          <li><b>Weight</b> — hold mouse or Space to charge, release to deliver.</li>
+          <li><b>Sweep</b> — hold mouse, Space or Shift while it slides: longer, straighter.</li>
+          <li><b>Score</b> — closest stone to the button counts, plus every teammate stone closer than their best.</li>
+          <li><b>Hammer</b> — last stone of the end. It passes to whoever did not score.</li>
+          <li>Keys 1–4 call Guard / Draw / Freeze / Takeout. F fast-forwards, P pauses, M mutes.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="controls">
+    <div id="calls" role="group" aria-label="Shot call">
+      <button type="button" data-call="guard">1 · Guard</button>
+      <button type="button" data-call="draw" class="active">2 · Draw</button>
+      <button type="button" data-call="freeze">3 · Freeze</button>
+      <button type="button" data-call="takeout">4 · Takeout</button>
+    </div>
+    <div id="turn-toggle" role="group" aria-label="Turn">
+      <button type="button" id="turn-out">↶ Out-turn</button>
+      <button type="button" id="turn-in" class="active">In-turn ↷</button>
+    </div>
+    <div id="weight-wrap">
+      <div id="weight-labels"><span>Guard</span><span>Draw</span><span>House</span><span>Takeout</span><span>Peel</span></div>
+      <div id="weight-meter"><div id="weight-fill"></div><div id="weight-tick"></div></div>
+      <p id="weight-readout">Hold mouse or Space to set the weight — release to deliver</p>
+    </div>
+    <button id="deliver-button" type="button">Hold to deliver</button>
+    <div id="match-controls">
+      <label>Mode
+        <select id="mode-select">
+          <option value="ai" selected>You vs the rival skip</option>
+          <option value="hotseat">Two players, one mouse</option>
+          <option value="practice">Practice sheet (no rival)</option>
+        </select>
+      </label>
+      <label>Rival
+        <select id="difficulty-select">
+          <option value="club">Club night</option>
+          <option value="league" selected>League</option>
+          <option value="skip">The Skip</option>
+        </select>
+      </label>
+      <button id="new-match" type="button">New match</button>
+      <button id="sound-toggle" type="button">Sound: on</button>
+      <button id="help-toggle" type="button">How to play</button>
+    </div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
